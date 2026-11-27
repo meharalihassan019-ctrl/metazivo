@@ -557,6 +557,57 @@ export function buildPageSchemaGraph(
   if (p.startsWith("/tools/") || p.startsWith("/seo-tools/")) {
     const tool = options?.seoTool;
     const tSlug = p.replace(/^\/(?:tools|seo-tools)\/?/i, "");
+
+    // Dedicated custom schema for Broken Link Checker
+    if (tSlug === "broken-link-checker" || tool?.slug === "broken-link-checker") {
+      const brokenLinkFaqs = (tool?.faqs && tool.faqs.length > 0)
+        ? tool.faqs
+        : [
+            { q: "Is there a free broken link checker with no page limit?", a: "Limits vary by tool. This one is free to use and the limit for each scan shows near the scan box. Check it before a big run. If your site is larger than the limit scan it in sections or use a desktop crawler." },
+            { q: "How often should I run a broken link check?", a: "Monthly suits most sites. Weekly suits sites that publish daily. Run one straight after a migration or redesign or bulk delete. Scan before a big campaign too because paid traffic landing on a dead page wastes budget." },
+            { q: "Why does the checker flag a link as broken when it opens in my browser?", a: "Many servers block automated requests. A browser sends cookies and headers a checker doesn't so the server may answer 403 or 429 to the tool and 200 to you. Rescan slower and open the link by hand. If it loads treat it as a false alarm." },
+            { q: "Can I check a site I do not own?", a: "Yes. A scan reads public pages only so you don't need access. It's handy for auditing a prospect's site before a pitch or checking a resource page you want to link to. Keep the pace gentle and respect robots.txt." },
+            { q: "Should I redirect all 404s to the homepage?", a: "No. A blanket homepage redirect can look like a soft 404 to Google and it confuses visitors. Redirect only when the new page covers the same topic. Otherwise return a 404 or 410." },
+            { q: "How do I find 404 URLs in Google Search Console?", a: "Open the Pages report under Indexing. Look for reasons like Not found 404 and Soft 404. Click a reason to see the affected URLs and export them. Then run them through the checker to confirm their current status." },
+            { q: "How do I find broken backlinks pointing to my site?", a: "Use a backlink tool such as Ahrefs. Filter the backlink report for target pages that return 404. Those are links pointing at dead URLs. Redirect each URL to a close match and you win the link value back." },
+            { q: "Does nofollow stop a broken link from causing harm?", a: "No. The nofollow attribute tells search engines not to pass endorsement through a link. The link still leads to an error so visitors still hit a dead end. Fix the URL or remove the link." },
+            { q: "Can it scan JavaScript rendered pages and single page apps?", a: "That depends on the tool. Basic scanners read raw HTML so links that JavaScript adds after loading may not appear. Check what this tool supports before trusting results on a single page app. A crawler that renders JavaScript can fill the gap." },
+            { q: "What does the Metazivo tool export and how many links can it check?", a: "It exports scan results as a CSV you can open in any spreadsheet. Check the tool page for the current limit on links per scan. Limits can change as the tool grows." }
+          ];
+
+      return {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Metazivo Broken Link Checker",
+            "url": `${DOMAIN}/tools/broken-link-checker`,
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "Free online tool to find broken links and 404 errors on any website and export results to CSV.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": { "@type": "Organization", "name": "Metazivo", "url": `${DOMAIN}/` }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": `${DOMAIN}/` },
+              { "@type": "ListItem", "position": 2, "name": "Free Tools", "item": `${DOMAIN}/seo-tools` },
+              { "@type": "ListItem", "position": 3, "name": "Broken Link Checker", "item": `${DOMAIN}/tools/broken-link-checker` }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": brokenLinkFaqs.map((f: any) => ({
+              "@type": "Question",
+              "name": f.q,
+              "acceptedAnswer": { "@type": "Answer", "text": f.a }
+            }))
+          }
+        ]
+      };
+    }
+
     const toolName = tool?.name || tSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
     const toolDesc = tool?.metaDescription || tool?.shortDesc || `Free ${toolName} online utility by Metazivo.`;
 

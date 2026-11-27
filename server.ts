@@ -11,6 +11,7 @@ import { getFirestore, doc, setDoc, getDoc, collection, getDocs, deleteDoc, upda
 import { runRealWebsiteSpeedAudit } from "./src/speedAuditor";
 import { SEO_TOOLS_LIST, getToolBySlug, getToolMetaTitle, getToolMetaDescription, findRelevantToolForBlog } from "./src/components/seo-tools/seoToolsData";
 import { getToolComprehensiveGuide } from "./src/components/seo-tools/seoToolsGuides";
+import { BROKEN_LINK_CHECKER_SSR_HTML } from "./src/components/seo-tools/brokenLinkCheckerSsrHtml";
 import { servicesData } from "./src/data";
 import { generateBlogSchemaJson, buildPageSchemaGraph, extractFaqsFromHtml } from "./src/schemaHelper";
 
@@ -350,6 +351,15 @@ export function resolveCanonicalUrl(rawPath: string): string {
     canonical === "/audit"
   ) {
     return "/tools/website-speed-test";
+  }
+
+  if (
+    canonical === "/broken-link-checker" ||
+    canonical === "/broken-links-checker" ||
+    canonical === "/404-link-checker" ||
+    canonical === "/404-checker"
+  ) {
+    return "/tools/broken-link-checker";
   }
 
   if (
@@ -4711,6 +4721,30 @@ async function getPageSEOAndContent(pathname: string): Promise<any> {
     const toolSubSlug = p.replace(/^\/(?:tools|seo-tools)\/?/i, "").replace(/\/+$/, "");
     const tool = getToolBySlug(toolSubSlug);
     if (tool) {
+      if (tool.slug === "broken-link-checker") {
+        const title = getToolMetaTitle(tool);
+        const description = getToolMetaDescription(tool);
+        const toolKeywordsList = [
+          tool.primaryKeyword,
+          ...(tool.secondaryKeywords || []),
+          tool.focusKeyphrase,
+          ...(tool.tags || []),
+          "broken link checker",
+          "404 error checker",
+          "dead link checker",
+          "metazivo"
+        ].filter(Boolean);
+        return {
+          title,
+          description,
+          keywords: Array.from(new Set(toolKeywordsList)).join(", "),
+          ogTitle: title,
+          ogDescription: description,
+          url: "https://metazivo.com/tools/broken-link-checker",
+          html: BROKEN_LINK_CHECKER_SSR_HTML
+        };
+      }
+
       const guide = getToolComprehensiveGuide(tool.slug, tool);
       const bestPracticesHtml = (tool.explanation?.bestPractices || []).map(bp => `<li>${bp}</li>`).join("");
       const faqsHtml = (tool.faqs || []).map(f => `<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">${f.q}</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">${f.a}</p></div></div>`).join("");

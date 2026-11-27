@@ -565,6 +565,17 @@ export default function App() {
       if (window.location.pathname !== "/tools/website-speed-test") {
         window.history.replaceState({}, "", "/tools/website-speed-test");
       }
+    } else if (
+      lowerPath === "/broken-link-checker" ||
+      lowerPath === "/broken-links-checker" ||
+      lowerPath === "/404-link-checker" ||
+      lowerPath === "/404-checker"
+    ) {
+      setActiveSeoToolSlug("broken-link-checker");
+      setCurrentTab("seo-tools");
+      if (window.location.pathname !== "/tools/broken-link-checker") {
+        window.history.replaceState({}, "", "/tools/broken-link-checker");
+      }
     } else if (lowerPath.startsWith("/tools/")) {
       const toolSlug = lowerPath.replace(/^\/tools\/?/i, "").replace(/\/+$/, "");
       if (toolSlug) {

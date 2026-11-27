@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { SeoToolDef } from "./seoToolsData";
 import ToolShell from "./ToolShell";
+import BrokenLinkCheckerArticle from "./BrokenLinkCheckerArticle";
 
 interface CheckedLinkResult {
   url: string;
@@ -69,7 +70,7 @@ interface Props {
 }
 
 export default function BrokenLinkCheckerTool({ tool, onNavigateTool, onNavigateHome }: Props) {
-  const [crawlMode, setCrawlMode] = useState<"batch" | "single">("batch");
+  const [crawlMode, setCrawlMode] = useState<"batch" | "single">("single");
   const [singleUrl, setSingleUrl] = useState("https://metazivo.com");
   const [batchText, setBatchText] = useState(PRESET_URLS_TO_TEST);
   const [isScanning, setIsScanning] = useState(false);
@@ -231,7 +232,7 @@ export default function BrokenLinkCheckerTool({ tool, onNavigateTool, onNavigate
   };
 
   const filteredResults = summary?.results.filter((r) => {
-    if (filterStatus === "Broken") return r.status === 404 || r.status === 410 || r.status >= 500;
+    if (filterStatus === "Broken") return r.status === 0 || r.status >= 400;
     if (filterStatus === "Threats") return r.threatLevel && r.threatLevel !== "clean";
     if (filterStatus === "Redirects") return r.status >= 300 && r.status < 400;
     if (filterStatus === "Healthy") return r.status === 200 && (!r.threatLevel || r.threatLevel === "clean");
@@ -308,6 +309,9 @@ export default function BrokenLinkCheckerTool({ tool, onNavigateTool, onNavigate
       tool={tool}
       onNavigateTool={onNavigateTool}
       onNavigateHome={onNavigateHome}
+      customH1="Free Broken Link Checker: Find Broken Links & 404 Errors for Better SEO"
+      customIntro="Find broken links, 404 errors, dead outbound URLs, and redirect chains on any webpage or batch list in seconds — and export results directly to CSV."
+      customArticle={<BrokenLinkCheckerArticle onNavigateTool={onNavigateTool} />}
       onReset={() => {
         setBatchText(PRESET_URLS_TO_TEST);
         setSingleUrl("https://metazivo.com");
@@ -330,16 +334,6 @@ export default function BrokenLinkCheckerTool({ tool, onNavigateTool, onNavigate
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setCrawlMode("batch")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition-colors cursor-pointer ${
-                crawlMode === "batch"
-                  ? "bg-[#FF5722] text-white"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-              }`}
-            >
-              Batch URL & Security Inspection
-            </button>
-            <button
               onClick={() => setCrawlMode("single")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition-colors cursor-pointer ${
                 crawlMode === "single"
@@ -347,12 +341,22 @@ export default function BrokenLinkCheckerTool({ tool, onNavigateTool, onNavigate
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
-              Live Single Page Crawler
+              Single Page Scan
+            </button>
+            <button
+              onClick={() => setCrawlMode("batch")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition-colors cursor-pointer ${
+                crawlMode === "batch"
+                  ? "bg-[#FF5722] text-white"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+              }`}
+            >
+              Check a List of URLs
             </button>
           </div>
 
-          <span className="text-[11px] text-slate-500 font-mono">
-            {crawlMode === "batch" ? "Paste up to 35 URLs to test 404s + Phishing" : "Crawls and tests all hyperlinks on any live URL"}
+          <span className="text-[11px] text-slate-600 font-mono bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+            Free limit: Up to 35 links per scan • CSV export included
           </span>
         </div>
 
@@ -504,7 +508,7 @@ export default function BrokenLinkCheckerTool({ tool, onNavigateTool, onNavigate
                             : "bg-slate-100 hover:bg-slate-200 text-slate-700"
                         }`}
                       >
-                        {st === "Broken" ? "🚨 Broken 404s" : st === "Threats" ? "🛡️ Threats" : st === "Redirects" ? "🔀 Redirects" : st === "Healthy" ? "✅ Healthy" : "All"}
+                        {st === "Broken" ? "Broken 4xx/5xx" : st === "Threats" ? "Threats" : st === "Redirects" ? "Redirects" : st === "Healthy" ? "Healthy 200" : "All"}
                       </button>
                     ))}
                   </div>
@@ -684,49 +688,6 @@ export default function BrokenLinkCheckerTool({ tool, onNavigateTool, onNavigate
           </div>
         )}
 
-        {/* Step-by-Step Educational Playbook */}
-        <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 space-y-6">
-          <div className="space-y-1">
-            <span className="text-xs font-mono font-bold text-[#FF5722] uppercase tracking-widest">
-              Link Health Playbook
-            </span>
-            <h3 className="text-xl font-extrabold text-slate-950">
-              Why Dead & Malicious Links Damage Organic Rankings
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-slate-700 leading-relaxed font-sans">
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-2">
-              <div className="w-7 h-7 rounded-xl bg-orange-100 text-[#FF5722] font-mono font-bold flex items-center justify-center">
-                01
-              </div>
-              <h4 className="font-bold text-slate-900 text-sm">Preserve Crawl Budget</h4>
-              <p>
-                Search engines allocate a finite crawl budget to every domain. When spiders encounter 404 dead ends, valuable crawling capacity is wasted instead of indexing new content.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-2">
-              <div className="w-7 h-7 rounded-xl bg-orange-100 text-[#FF5722] font-mono font-bold flex items-center justify-center">
-                02
-              </div>
-              <h4 className="font-bold text-slate-900 text-sm">Phishing & Safety Defense</h4>
-              <p>
-                Expired outbound domains or spam comment links frequently get hijacked by phishing networks. Linking to blacklisted domains can trigger Google Safe Browsing warnings across your site.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-2">
-              <div className="w-7 h-7 rounded-xl bg-orange-100 text-[#FF5722] font-mono font-bold flex items-center justify-center">
-                03
-              </div>
-              <h4 className="font-bold text-slate-900 text-sm">Retain PageRank Equity</h4>
-              <p>
-                Broken internal links destroy PageRank circulation. Replacing dead links with permanent 301 redirects ensures inbound link juice continues powering your money pages.
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
     </ToolShell>
   );

@@ -26,6 +26,9 @@ interface ToolShellProps {
   onNavigateTool: (slug: string) => void;
   onNavigateHome: () => void;
   onReset?: () => void;
+  customH1?: string;
+  customIntro?: string;
+  customArticle?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -34,6 +37,9 @@ export default function ToolShell({
   onNavigateTool,
   onNavigateHome,
   onReset,
+  customH1,
+  customIntro,
+  customArticle,
   children
 }: ToolShellProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -130,11 +136,11 @@ export default function ToolShell({
         </div>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
-          {tool.name}
+          {customH1 || tool.name}
         </h1>
 
         <p className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed font-light font-sans">
-          {tool.intro}
+          {customIntro || tool.intro}
         </p>
 
         {tool.tags && tool.tags.length > 0 && (
@@ -157,6 +163,10 @@ export default function ToolShell({
         {children}
       </section>
 
+      {customArticle ? (
+        <div className="space-y-10">{customArticle}</div>
+      ) : (
+        <>
       {/* Comprehensive Tool Overview: What It Is & What It Does */}
       <section className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs">
         <div className="space-y-2">
@@ -647,6 +657,8 @@ export default function ToolShell({
             })}
           </div>
         </section>
+      )}
+        </>
       )}
 
       {/* Related SEO Tools Recommendations with direct HTML links */}

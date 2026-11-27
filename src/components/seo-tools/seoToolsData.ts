@@ -13,6 +13,7 @@ export interface SeoToolDef {
   popular?: boolean;
   metaTitle: string;
   metaDescription: string;
+  useCustomMeta?: boolean;
   intro: string;
   howToUse: Array<{ step: number; title: string; desc: string }>;
   benefits: Array<{ title: string; desc: string }>;
@@ -929,33 +930,34 @@ export const SEO_TOOLS_LIST: SeoToolDef[] = [
     "id": "tool-11",
     "slug": "broken-link-checker",
     "name": "Broken Link Checker",
-    "primaryKeyword": "broken link checker",
-    "secondaryKeywords": ["find 404 dead links online","website link error checker","bad link detector","http status checker 404"],
-    "focusKeyphrase": "free broken link checker find 404 dead links",
+    "primaryKeyword": "broken link checker (404 / dead links)",
+    "secondaryKeywords": ["find 404 dead links online","website link error checker","dead link checker","404 error checker","broken link finder"],
+    "focusKeyphrase": "broken link checker (404 / dead links)",
     "tags": ["Broken Links","404 Error","Dead Link Checker","Crawl Budget","Link Audit"],
-    "shortDesc": "Scan web pages for dead links, 404 HTTP errors, and broken redirects to protect search crawlability.",
+    "shortDesc": "Free online tool to find broken links and 404 errors on any website and export results to CSV.",
     "category": "Technical & Audit",
     "badge": "Link Health",
     "iconName": "Unlink",
     "popular": true,
-    "metaTitle": "Free Broken Link Checker – Find 404 Dead Links | Metazivo",
-    "metaDescription": "Scan web pages to detect broken links, 404 errors, and dead redirects instantly. Protect your website user experience, crawl budget, and Google rankings.",
-    "intro": "Detect dead hyperlinks, 404 page-not-found errors, and broken external links on any page to safeguard your user experience and search engine rankings.",
+    "useCustomMeta": true,
+    "metaTitle": "Free Broken Link Checker & 404 Dead Link Checking Tool",
+    "metaDescription": "Use this free online tool to find broken links and 404 error pages on your website. Fix website broken link issues quickly with our broken link checker to boost SEO.",
+    "intro": "Find broken links, 404 errors, dead outbound URLs, and redirect chains on any webpage or batch list in seconds — and export results directly to CSV.",
     "howToUse": [
       {
         "step": 1,
-        "title": "Enter Page URL or Text",
-        "desc": "Paste the web page address or raw HTML content you want to inspect for link integrity."
+        "title": "Enter Page URL or URL List",
+        "desc": "Type your full https web address for a single page scan or paste a list of URLs to audit in batch mode."
       },
       {
         "step": 2,
-        "title": "Scan All Hyperlinks",
-        "desc": "Click Check Links to verify HTTP response status codes for internal and external links."
+        "title": "Run the Scan & Filter 4xx Codes",
+        "desc": "Press Scan to verify HTTP response codes and filter the status column to 4xx to isolate 404 and dead links."
       },
       {
         "step": 3,
-        "title": "Fix Broken Destinations",
-        "desc": "Review 404 errors, update outdated destinations, or replace broken links with live URLs."
+        "title": "Export to CSV & Apply Fixes",
+        "desc": "Export the flagged URLs to CSV, prioritize high-value pages, and restore, 301 redirect, update, or remove dead links."
       }
     ],
     "benefits": [
@@ -968,50 +970,66 @@ export const SEO_TOOLS_LIST: SeoToolDef[] = [
         "desc": "Prevent search spiders from wasting precious crawling time encountering dead server paths."
       },
       {
-        "title": "Stop PageRank Bleed",
-        "desc": "Fix internal linking gaps to keep link equity circulating smoothly throughout your domain."
+        "title": "Reclaim Lost Link Equity",
+        "desc": "Identify dead URLs with backlinks and 301 redirect them to live matches so link value keeps flowing."
       }
     ],
     "explanation": {
-      "whatIsIt": "The Broken Link Checker crawls all hyperlinks on a page, testing HTTP status codes to confirm every link reaches an active, live destination.",
-      "whyItMatters": "Excessive broken links signal poor site maintenance to search engines, causing ranking demotions and increasing visitor bounce rates.",
+      "whatIsIt": "A link checker is a tool that requests each URL on a page and records the status code the server sends back. A working link returns 200. A broken page returns an error like 404.",
+      "whyItMatters": "Broken links waste crawling time, kill link value from backlinks pointing to dead pages, and push visitors away.",
       "bestPractices": [
-        "Regularly check high-traffic pages and footer links for stale or altered URLs.",
-        "Implement 301 redirects for deleted pages that still receive backlinks.",
-        "Audit external resource links annually to replace dead citations."
+        "Fix dead URLs that other sites link to first with a 301 redirect to a close live match.",
+        "Return a real 404 or 410 status instead of soft 404 pages or blanket redirects to the homepage.",
+        "Remove dead URLs from your XML sitemap after every cleanup."
       ]
     },
     "faqs": [
       {
-        "q": "What causes broken links?",
-        "a": "Renaming page URLs without setting redirects, deleting pages, or external third-party sites changing their structure."
+        "q": "Is there a free broken link checker with no page limit?",
+        "a": "Limits vary by tool. This one is free to use and the limit for each scan shows near the scan box. Check it before a big run. If your site is larger than the limit scan it in sections or use a desktop crawler."
       },
       {
-        "q": "Is a 404 error bad for SEO?",
-        "a": "Occasional 404s are normal, but widespread broken links on key pages frustrate users and disrupt search bot traversal."
+        "q": "How often should I run a broken link check?",
+        "a": "Monthly suits most sites. Weekly suits sites that publish daily. Run one straight after a migration or redesign or bulk delete. Scan before a big campaign too because paid traffic landing on a dead page wastes budget."
       },
       {
-        "q": "Do broken links hurt your Google SEO rankings?",
-        "a": "Yes. Broken links waste crawl budget, interrupt PageRank flow, and create a frustrating user experience that increases bounce rates and reduces search trust."
+        "q": "Why does the checker flag a link as broken when it opens in my browser?",
+        "a": "Many servers block automated requests. A browser sends cookies and headers a checker doesn't so the server may answer 403 or 429 to the tool and 200 to you. Rescan slower and open the link by hand. If it loads treat it as a false alarm."
       },
       {
-        "q": "How do I fix a broken internal link?",
-        "a": "Update the anchor link in your HTML to point directly to the correct new URL, or implement a 301 permanent redirect if the original URL was permanently moved."
-      }
-    ,
-      {
-        "q": "How do 404 broken links damage your site's GEO and AI citations?",
-        "a": "When an AI engine attempts to verify a citation or fact by following a backlink to your page, landing on a 404 error breaks the verification loop. The AI engine will immediately flag the source as unreliable and replace your citation with a working competitor URL."
+        "q": "Can I check a site I do not own?",
+        "a": "Yes. A scan reads public pages only so you don't need access. It's handy for auditing a prospect's site before a pitch or checking a resource page you want to link to. Keep the pace gentle and respect robots.txt."
       },
       {
-        "q": "Why is fixing broken links critical for Google E-E-A-T and user trust?",
-        "a": "Broken links directly violate Google's Quality Rater expectations for page maintenance. A site with neglected links signals abandonment and lack of editorial oversight, directly degrading the Trustworthiness score of the domain."
+        "q": "Should I redirect all 404s to the homepage?",
+        "a": "No. A blanket homepage redirect can look like a soft 404 to Google and it confuses visitors. Redirect only when the new page covers the same topic. Otherwise return a 404 or 410."
+      },
+      {
+        "q": "How do I find 404 URLs in Google Search Console?",
+        "a": "Open the Pages report under Indexing. Look for reasons like Not found 404 and Soft 404. Click a reason to see the affected URLs and export them. Then run them through the checker to confirm their current status."
+      },
+      {
+        "q": "How do I find broken backlinks pointing to my site?",
+        "a": "Use a backlink tool such as Ahrefs. Filter the backlink report for target pages that return 404. Those are links pointing at dead URLs. Redirect each URL to a close match and you win the link value back."
+      },
+      {
+        "q": "Does nofollow stop a broken link from causing harm?",
+        "a": "No. The nofollow attribute tells search engines not to pass endorsement through a link. The link still leads to an error so visitors still hit a dead end. Fix the URL or remove the link."
+      },
+      {
+        "q": "Can it scan JavaScript rendered pages and single page apps?",
+        "a": "That depends on the tool. Basic scanners read raw HTML so links that JavaScript adds after loading may not appear. Check what this tool supports before trusting results on a single page app. A crawler that renders JavaScript can fill the gap."
+      },
+      {
+        "q": "What does the Metazivo tool export and how many links can it check?",
+        "a": "It exports scan results as a CSV you can open in any spreadsheet. Check the tool page for the current limit on links per scan. Limits can change as the tool grows."
       }
     ],
     "relatedSlugs": [
+      "seo-audit-checker",
       "redirect-checker",
-      "internal-link-finder",
-      "seo-audit-checker"
+      "301-redirect-generator",
+      "internal-link-finder"
     ]
   },
   {
@@ -2941,6 +2959,7 @@ export function getToolBySlug(slug?: string): SeoToolDef | undefined {
  */
 export function getToolMetaTitle(tool: SeoToolDef): string {
   if (!tool) return "Free Online SEO Tool (Instant & Accurate) | Metazivo";
+  if (tool.useCustomMeta && tool.metaTitle) return tool.metaTitle;
   return `${tool.name} - Free Online SEO Tool (Instant & Accurate) | Metazivo`;
 }
 
@@ -2950,6 +2969,7 @@ export function getToolMetaTitle(tool: SeoToolDef): string {
  */
 export function getToolMetaDescription(tool: SeoToolDef): string {
   if (!tool) return "Use Metazivo's free online SEO tools to analyze and fix your website instantly. Fast, accurate, and no login required.";
+  if (tool.useCustomMeta && tool.metaDescription) return tool.metaDescription;
   const desc = `Use Metazivo's free ${tool.name} to analyze and fix your website instantly. Fast, accurate, and no login required.`;
   return desc.length <= 155 ? desc : desc.slice(0, 152) + "...";
 }
